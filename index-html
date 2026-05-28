@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBTi 科学碳目标测评 - 25题</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        /* SBTi主题背景+样式 */
+        body {
+            background: #f5f9f7;
+            background-image: url('https://pic.leetcode-cn.com/1718014149-VXhZcG-sbti-background.png'); /* SBTi印花背景 */
+            background-size: 150px;
+            background-repeat: repeat;
+            background-opacity: 0.1;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+        .title {
+            text-align: center;
+            color: #007a5a; /* SBTi官方绿色 */
+            margin-bottom: 30px;
+            font-size: 26px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 40px;
+        }
+        .question-box {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-left: 4px solid #007a5a;
+            background: #fafefe;
+        }
+        .question {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #222;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option:hover {
+            background: #e6f3ef;
+            border-color: #007a5a;
+        }
+        input {
+            margin-right: 8px;
+        }
+        .submit-btn {
+            display: block;
+            width: 200px;
+            height: 45px;
+            margin: 50px auto 0;
+            background: #007a5a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background: #005f44;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">SBTi 科学碳目标专业测评（25题）</h1>
+        <p class="subtitle">本问卷贴合SBTi官方标准，所有人均可作答</p>
+
+        <form id="quizForm">
+            <!-- 1-25题自动生成 -->
+            <script>
+                const questions = [
+                    "SBTi的中文全称是？",
+                    "SBTi的核心目标是帮助企业设定符合什么要求的减排目标？",
+                    "以下哪项不属于SBTi认可的目标类型？",
+                    "SBTi中，范围1排放指的是？",
+                    "SBTi强制要求企业必须覆盖哪些排放范围？",
+                    "对于大多数行业，SBTi要求范围3排放占总排放超过多少时必须设定目标？",
+                    "SBTi目标的最短有效期为？",
+                    "以下哪个机构不是SBTi的发起方？",
+                    "企业提交SBTi目标后，官方审核周期通常为？",
+                    "SBTi不认可以下哪种“漂绿”行为？",
+                    "近零排放目标（Near-term）要求企业在多少年前完成深度减排？",
+                    "净零目标（Net-zero）要求企业在多少年前实现价值链净零排放？",
+                    "以下哪个行业拥有SBTi专门的行业准则？",
+                    "SBTi目标必须每几年更新一次？",
+                    "企业减排进度必须通过哪个平台向SBTi披露？",
+                    "SBTi核算排放时，优先使用的标准是？",
+                    "范围2排放优先采用哪种核算方法？",
+                    "以下哪项属于范围3上游排放？",
+                    "以下哪项属于范围3下游排放？",
+                    "SBTi目标通过后，企业可以使用？",
+                    "中小企业是否可以申请SBTi认证？",
+                    "SBTi不支持以下哪种目标？",
+                    "企业未按进度完成SBTi目标会发生什么？",
+                    "SBTi净零目标中，剩余排放允许使用什么抵消？",
+                    "以下哪项最能描述SBTi的价值？"
+                ];
+                const options = [
+                    ["A. 科学碳目标倡议", "B. 全球气候协议", "C. 企业减排联盟", "D. 碳中和认证机构"],
+                    ["A. 1.5℃温控目标", "B. 2℃温控目标", "C. 3℃温控目标", "D. 无明确温控要求"],
+                    ["A. 绝对减排目标", "B. 强度减排目标", "C. 经济增长目标", "D. 范围1+2+3目标"],
+                    ["A. 企业自有设施的直接排放", "B. 外购电力/蒸汽的间接排放", "C. 上下游价值链排放", "D. 员工通勤排放"],
+                    ["A. 范围1+2", "B. 范围1+3", "C. 范围2+3", "D. 仅范围1"],
+                    ["A. 40%", "B. 50%", "C. 60%", "D. 70%"],
+                    ["A. 5年", "B. 10年", "C. 15年", "D. 20年"],
+                    ["A. WWF世界自然基金会", "B. 联合国开发计划署UNDP", "C. CDP全球环境信息研究中心", "D. 世界资源研究所WRI"],
+                    ["A. 1-2个月", "B. 3-6个月", "C. 6-12个月", "D. 1年以上"],
+                    ["A. 基于科学的绝对减排", "B. 仅购买碳抵消替代减排", "C. 全价值链减排规划", "D. 年度进度披露"],
+                    ["A. 2030年", "B. 2040年", "C. 2050年", "D. 2060年"],
+                    ["A. 2050年", "B. 2040年", "C. 2030年", "D. 2060年"],
+                    ["A. 金融", "B. 农业", "C. 信息技术", "D. 以上都是"],
+                    ["A. 3年", "B. 5年", "C. 10年", "D. 无需更新"],
+                    ["A. CDP", "B. 联合国气候框架", "C. 企业官网", "D. 无需披露"],
+                    ["A. GHG Protocol", "B. ISO 14001", "C. ISO 9001", "D. 企业自定义标准"],
+                    ["A. 地理位置法", "B. 市场法", "C. 能耗估算法", "D. 随机抽样法"],
+                    ["A. 原材料生产", "B. 产品使用阶段", "C. 产品废弃处理", "D. 自有车辆燃油"],
+                    ["A. 员工差旅", "B. 产品运输", "C. 产品使用", "D. 废物处理"],
+                    ["A. SBTi官方标志", "B. 任意碳标志", "C. 碳中和标志", "D. 无需认证标志"],
+                    ["A. 可以", "B. 不可以", "C. 仅上市公司可以", "D. 仅大型企业可以"],
+                    ["A. 无抵消的真实减排", "B. 仅购买碳信用", "C. 全范围覆盖目标", "D. 科学核算目标"],
+                    ["A. 目标被标记为未达标", "B. 自动取消认证", "C. 无任何影响", "D. 强制罚款"],
+                    ["A. 科学合规的碳去除", "B. 任意碳抵消", "C. 绿色电力购买", "D. 不允许任何抵消"],
+                    ["A. 提升企业气候行动可信度", "B. 仅用于品牌宣传", "C. 强制法律要求", "D. 仅针对能源企业"]
+                ];
+
+                let html = '';
+                for (let i = 0; i < 25; i++) {
+                    html += `
+                    <div class="question-box">
+                        <div class="question">${i+1}. ${questions[i]}</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q${i}" value="A" required> ${options[i][0]}</label>
+                            <label class="option"><input type="radio" name="q${i}" value="B"> ${options[i][1]}</label>
+                            <label class="option"><input type="radio" name="q${i}" value="C"> ${options[i][2]}</label>
+                            <label class="option"><input type="radio" name="q${i}" value="D"> ${options[i][3]}</label>
+                        </div>
+                    </div>
+                    `;
+                }
+                document.write(html);
+            </script>
+
+            <button type="submit" class="submit-btn">提交答案</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('提交成功！感谢完成SBTi测评');
+            window.scrollTo(0,0);
+        });
+    </script>
+</body>
+</html>
